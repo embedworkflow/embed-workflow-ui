@@ -33,7 +33,9 @@ export const EwfEmbed = defineComponent({
     useEwfMount(
       elRef,
       (detail) => emit("change", detail),
-      () => [props.name, ...Object.values(props.data)],
+      // A string, so the watcher compares by value. `data` is a new object on
+      // every host re-render, which would otherwise remount the embed.
+      () => JSON.stringify([props.name, props.data]),
     );
 
     return () =>
